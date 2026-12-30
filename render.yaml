@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: agfs-insight-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /saude
+    envVars:
+      - key: INSIGHT_SENHA_DEMO
+        sync: false        # o Render pergunta o valor no primeiro deploy: escolha uma senha sua (10+ caracteres)
