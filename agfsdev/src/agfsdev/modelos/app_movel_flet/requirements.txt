@@ -1,2 +1,0 @@
-# Só o Flet. O aplicativo NÃO leva a AGFSDev inteira: rest_agfsdev.py é uma cópia só do cliente REST (biblioteca padrão).
-flet>=0.28

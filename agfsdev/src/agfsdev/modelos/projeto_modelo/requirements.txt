@@ -1,7 +1,0 @@
-# O AGFSDev ainda NÃO está publicado no PyPI. Antes de usar este arquivo, escolha UMA forma de instalar:
-#   a) Repositório Git ou servidor interno da empresa: troque a linha "agfsdev" por
-#        agfsdev @ git+https://SEU-REPOSITORIO/agfsdev.git@v1.2.0
-#   b) Só no seu computador: rode  pip install /caminho/para/agfsdev  e mantenha a linha abaixo (já estará satisfeita).
-# No GitHub Actions (ci.yml e release.yml) vale a opção (a); sem ela a instalação falha.
-agfsdev>=1.2
-PySide6>=6.6
