@@ -1,5 +1,0 @@
-module InsightDesktop
-Main 1.0 Main.qml
-LoginPainel 1.0 LoginPainel.qml
-TabelaPagina 1.0 TabelaPagina.qml
-LancamentoDialog 1.0 LancamentoDialog.qml
