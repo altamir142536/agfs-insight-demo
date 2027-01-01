@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agfsdev"
+version = "1.10.0"
+description = "AGFSDev: biblioteca de funções padronizadas para software house (Python + PySide6)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Altamir Filgueiras" }]
+keywords = ["brasil", "cpf", "cnpj", "pix", "boleto", "pyside6", "flet", "agentes", "lgpd", "fastapi", "sqlite", "rest"]
+requires-python = ">=3.10"
+dependencies = ["pypdf>=4", "pdfplumber>=0.11", "reportlab>=4", "openpyxl>=3.1", "cryptography>=42", "qrcode[pil]>=7", "pillow>=10", "matplotlib>=3.8"]
+
+[project.urls]
+Homepage = "https://agfsdesenvolvimento.wordpress.com"
+
+[project.optional-dependencies]
+qt = ["PySide6>=6.6"]
+ocr = ["pytesseract>=0.3"]
+flet = ["flet>=0.28"]
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+dev = ["httpx>=0.27", "fastapi>=0.110", "uvicorn>=0.29", "pytest>=8", "pytest-qt>=4", "ruff>=0.5", "pyinstaller>=6", "nuitka>=2"]
+
+[project.scripts]
+agfs-novo = "agfsdev.novo_projeto:main"
+agfs-build = "agfsdev.build:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agfsdev = ["modelos/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["rede: precisa de internet"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py310"
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E701", "E702", "E741"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+"src/agfsdev/api/web.py" = ["E501"]
+"src/agfsdev/api/aplicacao.py" = ["E501"]
+"src/agfsdev/api/regras.py" = ["E501"]
+"src/agfsdev/dashboard.py" = ["E501"]
+"src/agfsdev/graficos.py" = ["E501"]
+"src/agfsdev/relatorios.py" = ["E501"]
+"src/agfsdev/conversoes.py" = ["E501"]
+"src/agfsdev/unidades.py" = ["E501"]
+"src/agfsdev/arquivos.py" = ["E501"]
+"src/agfsdev/menus.py" = ["E501"]
+"src/agfsdev/contas.py" = ["E501"]
+"src/agfsdev/telas_abertura.py" = ["E501"]
+"src/agfsdev/ajuda.py" = ["E501"]
+"src/agfsdev/qt/acesso.py" = ["E501"]
+"src/agfsdev/qt/ajuda.py" = ["E501"]
+"src/agfsdev/senhas.py" = ["E501"]
+"src/agfsdev/criptografia.py" = ["E501"]

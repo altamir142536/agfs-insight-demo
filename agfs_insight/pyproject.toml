@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agfs-insight"
+version = "0.3.1"
+description = "AGFS Insight: BI, planejamento, dados, finanças e ciência de dados com controles, sobre a AGFSDev"
+requires-python = ">=3.10"
+dependencies = []   # requer a AGFSDev 1.10+ já instalada (ela não está no PyPI): pip install -e "./agfsdev[api,qt]"
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "httpx"]
+desktop = ["PySide6"]
+
+[project.scripts]
+insight = "insight.cli:principal"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+insight = ["*.json", "desktop/InsightDesktop/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py310"
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E701", "E702", "E741"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+"src/insight/*" = ["E501"]
